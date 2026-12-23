@@ -33,7 +33,7 @@
 #'
 #' Correction of the counter-factual is required, as the kink-induced bunching
 #' will shift the whole distribution on the right side of the kink to the left.
-#' This option follows Chetty \emph{et al} (2009) in correcting for this.
+#' This option follows Chetty \emph{et al} (2011) in correcting for this.
 #'
 #' Model selection works using the \code{step} function from the stats package.
 #' It runs backwards from the full polynomial model, trying to find the best

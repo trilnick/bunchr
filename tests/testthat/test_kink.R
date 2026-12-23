@@ -161,3 +161,27 @@ test_that("elasticity estimate is zero", {
 
 # clean up
 remove(ability_vec, earning_vec, estim, median_e, elas_vec, num)
+
+test_that("kink_estimator documentation cites Chetty et al. (2011) consistently", {
+  rd_path <- testthat::test_path("..", "..", "man", "kink_estimator.Rd")
+  rd <- if (file.exists(rd_path)) {
+    tools::parse_Rd(rd_path)
+  } else {
+    tools::Rd_db("bunchr")[["kink_estimator.Rd"]]
+  }
+  rd_text <- paste(unlist(rd), collapse = "")
+  chetty_mentions <- regmatches(rd_text, gregexpr("Chetty.{0,60}", rd_text))[[1]]
+
+  expect_true(length(chetty_mentions) >= 2)
+  expect_false(any(grepl("2009", chetty_mentions)))
+  expect_true(all(grepl("2011", chetty_mentions)))
+
+  src_path <- testthat::test_path("..", "..", "R", "kink_estimator.R")
+  if (file.exists(src_path)) {
+    src_lines <- readLines(src_path, warn = FALSE)
+    src_chetty <- src_lines[grepl("Chetty", src_lines)]
+    expect_true(length(src_chetty) >= 2)
+    expect_false(any(grepl("2009", src_chetty)))
+    expect_true(all(grepl("2011", src_chetty)))
+  }
+})
